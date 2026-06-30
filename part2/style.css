@@ -1,0 +1,280 @@
+/*
+  COMP 4610 GUI I - HW4 Part 2: jQuery UI Sliders + Tabs
+  Author:  Khaled Abdelrahman
+  Email:   khaled_abdelrahman@student.uml.edu
+
+  Styles for the page. This starts from the Part 1 stylesheet (form, validation
+  messages, table, sticky headers) and adds:
+    - slider spacing and a recoloured slider handle,
+    - overrides that retheme the jQuery UI tabs to match the page's dark-blue
+      palette (#2c3e50), since the bundled "smoothness" theme is grey/blue,
+    - the close (x) icon on each tab,
+    - the "Manage Tables" list and its buttons.
+*/
+
+/* ---------- Page basics ---------- */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 20px;
+  background-color: #f5f6f8;
+  color: #222;
+}
+
+h1 {
+  color: #2c3e50;
+  border-bottom: 3px solid #2c3e50;
+  padding-bottom: 8px;
+}
+
+.section-title {
+  margin: 24px 0 6px 0;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+/* ---------- Form ---------- */
+form fieldset {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  max-width: 380px;
+  padding: 16px;
+}
+
+legend {
+  font-weight: bold;
+  color: #2c3e50;
+  padding: 0 6px;
+}
+
+.hint {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.field input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 8px 16px;
+  background-color: #2c3e50;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #1a252f;
+}
+
+/* ---------- Validation messages (placed by the plugin, no popups) ---------- */
+.field-error {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+.field input.input-invalid {
+  border-color: #c0392b;
+  background-color: #fdecea;
+}
+
+/* ---------- Sliders (jQuery UI) ---------- */
+/* Sits just under each input, with room for the handle. */
+.slider {
+  margin: 12px 6px 4px 6px;
+}
+
+/* Recolour the slider's filled handle to match the page. */
+.slider .ui-slider-handle {
+  background: #2c3e50;
+  border: 1px solid #1a252f;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider .ui-slider-handle.ui-state-hover,
+.slider .ui-slider-handle.ui-state-active {
+  background: #1a252f;
+}
+
+/* ---------- Tabs (jQuery UI), rethemed to the dark-blue palette ---------- */
+#tabs.ui-tabs {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-top: 12px;
+}
+
+/* The strip that holds the tab labels. */
+#tabs.ui-tabs .ui-tabs-nav {
+  background: #2c3e50;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  padding: 4px 4px 0 4px;
+}
+
+/* Each tab in its resting state. */
+#tabs.ui-tabs .ui-tabs-nav li {
+  background: #3b5066;
+  border: none;
+  margin: 0 3px 0 0;
+}
+
+#tabs.ui-tabs .ui-tabs-nav li a {
+  color: #ffffff;
+  padding-right: 6px;     /* leave room for the close icon */
+}
+
+/* The active tab reads as "open": white, connected to the panel below. */
+#tabs.ui-tabs .ui-tabs-nav li.ui-tabs-active {
+  background: #ffffff;
+}
+
+#tabs.ui-tabs .ui-tabs-nav li.ui-tabs-active a {
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+/* The panel area. */
+#tabs.ui-tabs .ui-tabs-panel {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 0 0 6px 6px;
+}
+
+/* The close (x) on each generated tab. */
+.tab-close {
+  margin: 2px 2px 0 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Caption above a generated table. */
+.tab-params {
+  margin: 0 0 10px 0;
+  font-style: italic;
+  color: #555;
+}
+
+/* ---------- Manage Tables list ---------- */
+#manageList {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+
+#manageList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.manage-row {
+  flex: 1;
+  font-size: 14px;
+}
+
+/* The per-row and bulk delete buttons are red to read as "destructive". */
+.manage-del,
+#deleteSelected,
+#deleteAll {
+  background: #c0392b;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.manage-del:hover,
+#deleteSelected:hover,
+#deleteAll:hover {
+  background: #962d22;
+}
+
+#manageButtons {
+  margin-top: 10px;
+}
+
+#manageMsg {
+  margin-left: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- Scrollable table container ---------- */
+.table-container {
+  margin-top: 12px;
+  max-width: 100%;
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid #ccc;
+}
+
+/* ---------- Table ---------- */
+table {
+  border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+td {
+  background-color: #ffffff;
+}
+
+tbody tr:nth-child(even) td {
+  background-color: #eef1f5;
+}
+
+th {
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* ---------- Sticky headers ---------- */
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+th.row-header {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+th.corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  background-color: #1a252f;
+}

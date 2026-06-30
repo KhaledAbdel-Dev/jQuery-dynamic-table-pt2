@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  COMP 4610 GUI I - HW4 Part 2: jQuery UI Sliders + Tabs
+  Author:  Khaled Abdelrahman
+  Email:   khaled_abdelrahman@student.uml.edu
+  Date:    6/15/26
+
+  This builds directly on Part 1. The jQuery Validation plugin is still here and
+  still guards the "Generate Table" button. On top of that, this part adds two
+  jQuery UI features:
+
+    1. A SLIDER beside each of the four input boxes, two-way bound to it:
+         - dragging a slider updates its text box (and the live preview table),
+         - typing a valid number in a box moves its slider.
+       A live "preview" table under the form re-draws on EVERY change, so the
+       table updates dynamically from either the sliders or the text boxes.
+
+    2. A jQuery UI TABBED interface. The first tab ("Controls") holds the form,
+       sliders, live preview, and the table-management list. Clicking "Generate
+       Table" snapshots the current values into a NEW tab whose label shows the
+       four parameters used to build it. Tabs can be closed one at a time (the x
+       on each tab, or its Delete button in the list) or several at once from the
+       "Manage Tables" list ("Delete Selected" / "Delete All").
+
+  Libraries (all from CDNs, see the bottom of <body> and the <head>):
+    - jQuery 3.7.1
+    - jQuery Validation plugin 1.19.5
+    - jQuery UI 1.13.2 (JavaScript + the "smoothness" theme CSS)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Multiplication Table - HW4 Part 2</title>
+
+  <!-- jQuery UI theme must load before our own stylesheet so we can override it. -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Dynamic Multiplication Table</h1>
+
+  <!-- Everything lives inside the jQuery UI tabs widget. -->
+  <div id="tabs">
+
+    <!--
+      The tab navigation list. The first <li> is the permanent "Controls" tab;
+      a new <li> is appended here for every table the user generates.
+    -->
+    <ul>
+      <li><a href="#tab-controls">Controls</a></li>
+    </ul>
+
+    <!-- ===================== Permanent "Controls" tab ===================== -->
+    <div id="tab-controls">
+
+      <form id="rangeForm" novalidate>
+        <fieldset>
+          <legend>Please enter the table ranges</legend>
+          <p class="hint">
+            Values must be whole numbers between -50 and 50.
+            Drag a slider or type into a box -- they stay in sync.
+          </p>
+
+          <div class="field">
+            <label for="minCol">Minimum Column Value</label>
+            <input type="number" id="minCol" name="minCol" value="1">
+            <div id="sliderMinCol" class="slider"></div>
+          </div>
+
+          <div class="field">
+            <label for="maxCol">Maximum Column Value</label>
+            <input type="number" id="maxCol" name="maxCol" value="5">
+            <div id="sliderMaxCol" class="slider"></div>
+          </div>
+
+          <div class="field">
+            <label for="minRow">Minimum Row Value</label>
+            <input type="number" id="minRow" name="minRow" value="5">
+            <div id="sliderMinRow" class="slider"></div>
+          </div>
+
+          <div class="field">
+            <label for="maxRow">Maximum Row Value</label>
+            <input type="number" id="maxRow" name="maxRow" value="8">
+            <div id="sliderMaxRow" class="slider"></div>
+          </div>
+
+          <button type="submit" id="generateButton">Generate Table (new tab)</button>
+        </fieldset>
+      </form>
+
+      <!-- Live preview: re-drawn on every slider move / keystroke. -->
+      <h2 class="section-title">Live Preview</h2>
+      <p class="hint" id="previewHint"></p>
+      <div id="previewContainer" class="table-container"></div>
+
+      <!-- Controls for deleting generated tabs, individually or in bulk. -->
+      <h2 class="section-title">Manage Tables</h2>
+      <div id="manageBox">
+        <p class="hint" id="manageEmpty">No tables have been generated yet.</p>
+        <ul id="manageList"></ul>
+        <div id="manageButtons" class="hidden">
+          <button type="button" id="deleteSelected">Delete Selected</button>
+          <button type="button" id="deleteAll">Delete All</button>
+          <span id="manageMsg" class="hint"></span>
+        </div>
+      </div>
+
+    </div><!-- /#tab-controls -->
+
+  </div><!-- /#tabs -->
+
+  <!-- Libraries first (jQuery, then the plugin, then jQuery UI), then our code. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
